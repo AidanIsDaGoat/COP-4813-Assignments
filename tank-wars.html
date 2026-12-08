@@ -13,80 +13,71 @@
 
 body {
     margin: 0;
-    background: #101722;
-    color: #fff;
+    background: #101827;
+    color: white;
     font-family: Arial, sans-serif;
     overflow: hidden;
 }
 
 header {
     height: 58px;
-    background: #19283b;
+    background: #17263d;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0 22px;
-    border-bottom: 2px solid #344b65;
 }
 
 header h1 {
-    color: #6edaff;
+    color: #65d9ff;
     font-size: 23px;
     margin: 0;
 }
 
 header span {
-    color: #a9bed2;
-    font-size: 12px;
+    color: #c6d5e5;
+    font-size: 13px;
 }
 
-#game {
-    height: calc(100dvh - 58px);
-    max-height: 850px;
-    min-height: 0;
-    display: grid;
-    grid-template-rows: 65px minmax(0, 1fr) 205px;
-    gap: 8px;
-    padding: 8px 12px 10px;
+.game {
+    height: calc(100vh - 58px);
     max-width: 1500px;
     margin: auto;
+    padding: 10px;
+    display: grid;
+    grid-template-rows: auto minmax(220px, 1fr) auto;
+    gap: 9px;
+    min-height: 0;
 }
 
-.panel {
-    background: #1c2b3e;
-    border: 1px solid #344c65;
-    border-radius: 9px;
-}
-
-.topbar {
+.top-bar {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 10px;
-    padding: 7px 12px;
+}
+
+.panel {
+    background: #1d2b40;
+    border: 1px solid #344b65;
+    border-radius: 9px;
+    padding: 10px;
+    min-width: 0;
 }
 
 .player-info {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    min-width: 0;
-}
-
-.player-info.right {
-    text-align: right;
-}
-
-.player-title {
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
     font-size: 13px;
-    font-weight: bold;
 }
 
-.health-bar {
-    height: 13px;
-    background: #111923;
+.health {
+    height: 11px;
+    background: #48566a;
     border-radius: 10px;
     overflow: hidden;
+    margin-top: 7px;
 }
 
 .health-fill {
@@ -96,133 +87,149 @@ header span {
 }
 
 #playerHealth {
-    background: #28a8f4;
+    background: #22aaff;
 }
 
 #enemyHealth {
-    background: #ed5555;
+    background: #ef4444;
 }
 
-.health-text {
+.small-info {
     font-size: 11px;
-    color: #c2d3e4;
+    color: #b6c6d8;
+    margin-top: 5px;
 }
 
-.round-info {
+.battle-status {
     text-align: center;
-    align-self: center;
 }
 
-.round-info strong {
-    font-size: 19px;
-    color: #ffe078;
-}
-
-.round-info small {
+.battle-status strong {
     display: block;
-    color: #a9bed2;
-    font-size: 11px;
-    margin-top: 3px;
+    color: #ffe66d;
+    font-size: 17px;
+    margin-bottom: 5px;
 }
 
-.battle-area {
-    min-height: 0;
+.timer {
+    font-size: 25px;
+    font-weight: bold;
+    color: #ffe66d;
+}
+
+.timer.urgent {
+    color: #ff5555;
+    animation: pulse .5s infinite alternate;
+}
+
+@keyframes pulse {
+    to { opacity: .5; }
+}
+
+.enemy-info {
+    text-align: right;
+}
+
+.battlefield {
     position: relative;
+    min-height: 0;
     overflow: hidden;
+    border: 2px solid #425a75;
     border-radius: 10px;
-    border: 2px solid #425d78;
-    background: #83c9f0;
+    background: #6fc7ef;
 }
 
 canvas {
-    display: block;
     width: 100%;
     height: 100%;
+    display: block;
 }
 
-.battle-label {
+.enemy-readout {
     position: absolute;
-    top: 9px;
-    left: 12px;
-    padding: 6px 10px;
-    background: rgba(13, 28, 43, .7);
-    border-radius: 5px;
-    font-size: 11px;
-    color: #e7f5ff;
-    pointer-events: none;
-}
-
-.enemy-stats {
-    position: absolute;
+    top: 10px;
     right: 10px;
-    top: 9px;
-    padding: 7px 10px;
-    background: rgba(13, 28, 43, .78);
-    border-radius: 6px;
-    font-size: 11px;
+    background: rgba(16, 24, 39, .83);
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 12px;
     line-height: 1.5;
-    text-align: left;
-    pointer-events: none;
+    min-width: 145px;
+}
+
+.enemy-readout strong {
+    color: #ff7777;
+}
+
+.player-readout {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(16, 24, 39, .83);
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.5;
 }
 
 .bottom {
     display: grid;
-    grid-template-columns: 1.05fr 1.5fr 1fr;
-    gap: 8px;
-    min-height: 0;
-}
-
-.control-panel {
-    padding: 10px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: 9px;
 }
 
 h3 {
-    font-size: 13px;
-    margin: 0 0 3px;
-    color: #83d9ff;
+    font-size: 14px;
+    margin: 0 0 8px;
+    color: #80dfff;
+}
+
+.controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
 }
 
 label {
-    font-size: 11px;
-    color: #c6d6e6;
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 3px;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 5px;
+    color: #d1dce9;
 }
 
 input[type="range"] {
     width: 100%;
-    margin: 0;
-    accent-color: #42c6f4;
+    accent-color: #23b5ec;
+}
+
+.value {
+    color: #ffe66d;
+    font-weight: bold;
 }
 
 select, input[type="number"] {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #526c88;
-    background: #111d2c;
+    background: #101827;
     color: white;
+    border: 1px solid #52657d;
     border-radius: 5px;
-    font-size: 13px;
+    padding: 8px;
+    width: 100%;
 }
 
 button {
-    cursor: pointer;
-    border: 0;
-    border-radius: 5px;
-    padding: 9px;
-    font-size: 12px;
-    font-weight: bold;
+    background: #087fa8;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 12px;
     color: white;
-    background: #237fb5;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 3px 2px;
+    font-size: 12px;
 }
 
-button:hover:not(:disabled) {
-    filter: brightness(1.18);
+button:hover {
+    background: #0ba8d7;
 }
 
 button:disabled {
@@ -231,151 +238,102 @@ button:disabled {
 }
 
 .go-button {
-    background: #e5a52d;
-    color: #17202b;
-    font-size: 15px;
+    background: #20a65a;
+    width: 100%;
+    font-size: 17px;
     padding: 11px;
 }
 
+.go-button:hover {
+    background: #168344;
+}
+
+.move-button {
+    background: #586c89;
+}
+
 .fire-button {
-    background: #e65c43;
-    font-size: 14px;
+    background: #e85d35;
+    width: 100%;
+    margin-top: 7px;
 }
 
-.move-buttons {
-    display: flex;
-    gap: 6px;
-}
-
-.move-buttons button {
-    flex: 1;
-}
-
-.math-panel {
-    align-items: stretch;
-}
-
-.math-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.timer {
-    color: #ffe078;
-    font-size: 18px;
+.math-question {
+    font-size: 24px;
     font-weight: bold;
-}
-
-.equation {
+    color: #ffe66d;
     text-align: center;
-    font-size: clamp(22px, 3vw, 34px);
-    font-weight: bold;
-    color: #ffe078;
-    padding: 5px 0;
-    min-height: 43px;
+    margin: 7px 0;
+    min-height: 30px;
 }
 
-.math-status {
-    text-align: center;
+.math-message {
+    color: #ffe66d;
     font-size: 11px;
-    color: #c9d8e8;
-    min-height: 16px;
-}
-
-.answer-row {
-    display: flex;
-    gap: 6px;
-}
-
-.answer-row input {
-    min-width: 0;
-    flex: 1;
-}
-
-.answer-row button {
-    min-width: 88px;
-    background: #2ca36b;
-}
-
-.instructions {
-    font-size: 10px;
-    color: #aebfd0;
-    line-height: 1.4;
-}
-
-.status {
-    font-size: 11px;
-    color: #ffe078;
     min-height: 15px;
     text-align: center;
 }
 
-.restart {
-    background: #475d75;
-    margin-top: auto;
+.instructions {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #c4d2e3;
 }
 
-@media (max-width: 750px) {
+.controls-note {
+    color: #a9bdd2;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+#answer {
+    text-align: center;
+    font-size: 17px;
+}
+
+#status {
+    color: #ffe66d;
+    font-size: 11px;
+    min-height: 15px;
+    text-align: center;
+}
+
+@media(max-width: 760px) {
     body {
         overflow: auto;
     }
 
     header {
-        height: 48px;
-        padding: 0 10px;
-    }
-
-    header h1 {
-        font-size: 18px;
+        height: auto;
+        padding: 12px;
     }
 
     header span {
-        font-size: 10px;
+        display: none;
     }
 
-    #game {
+    .game {
         height: auto;
-        min-height: calc(100dvh - 48px);
-        grid-template-rows: 58px minmax(240px, 38dvh) auto;
-        padding: 6px;
+        display: flex;
+        flex-direction: column;
     }
 
-    .bottom {
+    .top-bar {
         grid-template-columns: 1fr 1fr;
     }
 
-    .math-panel {
-        grid-column: 1 / -1;
-        grid-row: 1;
+    .battle-status {
+        grid-column: span 2;
+        grid-row: 2;
     }
 
-    .control-panel:first-child {
-        grid-column: 1;
+    .battlefield {
+        height: 320px;
+        flex-shrink: 0;
     }
 
-    .control-panel:last-child {
-        grid-column: 2;
-    }
-
-    .battle-area {
-        min-height: 240px;
-    }
-
-    .enemy-stats {
-        font-size: 9px;
-    }
-}
-
-@media (max-width: 400px) {
     .bottom {
         grid-template-columns: 1fr;
-    }
-
-    .math-panel,
-    .control-panel:first-child,
-    .control-panel:last-child {
-        grid-column: 1;
     }
 }
 </style>
@@ -385,943 +343,1060 @@ button:disabled {
 
 <header>
     <h1>🚀 MATH TANK WARS</h1>
-    <span>Solve • Aim • Destroy</span>
+    <span>Solve equations. Move. Aim. Destroy.</span>
 </header>
 
-<main id="game">
+<div class="game">
 
-    <section class="panel topbar">
+    <!-- HEALTH AND ROUND INFORMATION -->
 
-        <div class="player-info">
-            <div class="player-title">🔵 YOUR TANK</div>
-            <div class="health-bar">
+    <div class="top-bar">
+
+        <div class="panel">
+            <div class="player-info">
+                <strong>🔵 PLAYER TANK</strong>
+                <strong id="playerHP">100 HP</strong>
+            </div>
+            <div class="health">
                 <div class="health-fill" id="playerHealth"></div>
             </div>
-            <div class="health-text" id="playerHealthText">100 / 100 HP</div>
+            <div class="small-info" id="playerStats">
+                Hits: 0 | Movement: Available
+            </div>
         </div>
 
-        <div class="round-info">
+        <div class="panel battle-status">
             <strong id="roundText">ROUND 1</strong>
-            <small id="turnText">YOUR TURN</small>
+            <div class="timer" id="timer">15</div>
+            <div class="small-info" id="turnText">Press GO to begin!</div>
         </div>
 
-        <div class="player-info right">
-            <div class="player-title">🔴 ENEMY TANK</div>
-            <div class="health-bar">
+        <div class="panel">
+            <div class="player-info">
+                <strong>🔴 ENEMY TANK</strong>
+                <strong id="enemyHP">100 HP</strong>
+            </div>
+            <div class="health">
                 <div class="health-fill" id="enemyHealth"></div>
             </div>
-            <div class="health-text" id="enemyHealthText">100 / 100 HP</div>
+            <div class="small-info" id="enemyStats">
+                Hits: 0 | AI Level: 1
+            </div>
         </div>
 
-    </section>
+    </div>
 
-    <section class="battle-area">
+    <!-- BATTLEFIELD -->
 
-        <canvas id="battlefield" width="1100" height="500"></canvas>
+    <div class="battlefield">
 
-        <div class="battle-label">
-            BATTLEFIELD // TERRAIN COMBAT
-        </div>
+        <canvas id="battleCanvas" width="1100" height="430"></canvas>
 
-        <div class="enemy-stats" id="enemyStats">
-            ENEMY TARGET DATA<br>
+        <div class="player-readout" id="playerReadout">
+            <strong>YOUR TANK</strong><br>
             Angle: 45°<br>
-            Power: 50<br>
-            Weapon: Standard
+            Power: 60
         </div>
 
-    </section>
+        <div class="enemy-readout" id="enemyReadout">
+            <strong>ENEMY SETTINGS</strong><br>
+            Angle: --<br>
+            Power: --<br>
+            Weapon: --
+        </div>
 
-    <section class="bottom">
+    </div>
 
-        <div class="panel control-panel">
+    <!-- CONTROLS -->
 
-            <h3>🎯 YOUR TANK CONTROLS</h3>
+    <div class="bottom">
 
-            <label>
-                Firing Angle
-                <strong id="angleValue">45°</strong>
-            </label>
+        <div class="panel">
+            <h3>🎯 Tank Controls</h3>
 
-            <input
-                type="range"
-                id="angle"
-                min="10"
-                max="80"
-                value="45"
-            >
+            <div class="controls-grid">
+                <div>
+                    <label>Angle: <span class="value" id="angleValue">45°</span></label>
+                    <input type="range" id="angle" min="0" max="360" value="45">
+                </div>
 
-            <label>
-                Firing Power
-                <strong id="powerValue">60</strong>
-            </label>
+                <div>
+                    <label>Power: <span class="value" id="powerValue">60</span></label>
+                    <input type="range" id="power" min="20" max="100" value="60">
+                </div>
+            </div>
 
-            <input
-                type="range"
-                id="power"
-                min="20"
-                max="100"
-                value="60"
-            >
-
-            <label>Weapon Selection</label>
-
+            <label style="margin-top:9px;">Weapon Type</label>
             <select id="weapon">
-                <option value="normal">Standard Shell</option>
-                <option value="big">Big Blast - Hard</option>
-                <option value="scatter">Scatter Bomb - Hardest</option>
+                <option value="normal">Standard Shell - Normal</option>
+                <option value="heavy">Heavy Blast - Large Explosion</option>
+                <option value="scatter">Scatter Bomb - Multiple Bombs</option>
             </select>
 
-            <div class="move-buttons">
-                <button id="moveLeft">◀ MOVE</button>
-                <button id="moveRight">MOVE ▶</button>
+            <div class="controls-note" id="weaponDescription">
+                Balanced damage and a standard math question.
             </div>
 
-            <div class="instructions">
-                Move once per round. Moving changes your firing position.
-            </div>
+            <button class="move-button" id="moveLeft">◀ Move Left</button>
+            <button class="move-button" id="moveRight">Move Right ▶</button>
 
+            <div class="controls-note" id="movementStatus">
+                You may move once per round.
+            </div>
         </div>
 
-        <div class="panel control-panel math-panel">
+        <div class="panel">
+            <h3>🧮 Math Challenge</h3>
 
-            <div class="math-top">
-                <h3>🧮 MATH ATTACK</h3>
-                <div class="timer" id="timer">--</div>
-            </div>
-
-            <div class="equation" id="equation">
-                PRESS GO!
-            </div>
-
-            <button class="go-button" id="goButton">
-                GO! START CHALLENGE
+            <button class="go-button" id="goButton" onclick="startTurn()">
+                GO!
             </button>
 
-            <div class="answer-row">
-                <input
-                    type="number"
-                    id="answer"
-                    placeholder="Your answer"
-                    disabled
-                >
-
-                <button id="submitButton" disabled>
-                    SUBMIT
-                </button>
+            <div class="math-question" id="question">
+                Ready?
             </div>
 
-            <div class="math-status" id="mathStatus">
-                Choose your weapon, then press GO!
-            </div>
+            <input type="number" id="answer" placeholder="Enter answer">
 
-            <div class="status" id="gameStatus">
-                Prepare for battle.
-            </div>
-
-        </div>
-
-        <div class="panel control-panel">
-
-            <h3>📊 BATTLE INFORMATION</h3>
-
-            <div class="health-text" id="playerStats">
-                Your hits: 0<br>
-                Your moves: 0
-            </div>
-
-            <div class="health-text" id="roundStats">
-                Enemy hits: 0<br>
-                Enemy moves: 0
-            </div>
-
-            <div class="instructions">
-                <strong>Weapon effects</strong><br>
-                Standard: Balanced damage.<br>
-                Big Blast: Large explosion and crater.<br>
-                Scatter Bomb: Multiple smaller explosions.
-            </div>
-
-            <button class="restart" id="restartButton">
-                ↻ RESTART BATTLE
+            <button class="fire-button" id="submitButton"
+                    onclick="submitAnswer()" disabled>
+                SUBMIT & FIRE 🚀
             </button>
 
+            <div class="math-message" id="mathMessage">
+                Press GO to reveal your equation.
+            </div>
         </div>
 
-    </section>
+        <div class="panel">
+            <h3>📋 Battle Information</h3>
 
-</main>
+            <div class="instructions">
+                <b>How to win:</b> Destroy the enemy tank before it destroys you.
+
+                <br><br>
+
+                <b>1.</b> Press GO to start your turn.
+
+                <br>
+                <b>2.</b> Solve the equation before time runs out.
+
+                <br>
+                <b>3.</b> Move once per round if desired.
+
+                <br>
+                <b>4.</b> Choose a weapon, angle, and power.
+
+                <br>
+                <b>5.</b> Submit the correct answer to fire.
+
+                <br>
+                <b>6.</b> The enemy takes its turn and gets stronger each round.
+
+                <br><br>
+
+                <b>Weapons:</b> Heavy Blast creates larger craters. Scatter Bomb releases multiple bombs after impact.
+            </div>
+
+            <button onclick="restartGame()">↻ Restart Battle</button>
+            <div id="status">Battle ready.</div>
+        </div>
+
+    </div>
+
+</div>
 
 <script>
-const canvas = document.getElementById("battlefield");
+const canvas = document.getElementById("battleCanvas");
 const ctx = canvas.getContext("2d");
 
 const W = canvas.width;
 const H = canvas.height;
 
-const $ = id => document.getElementById(id);
+const GROUND = 350;
 
-let round = 1;
-let playerHealth = 100;
-let enemyHealth = 100;
+let player = {
+    x: 130,
+    health: 100,
+    hits: 0,
+    moved: false,
+    moving: false,
+    moveTarget: 130,
+    color: "#168cff"
+};
 
-let playerHits = 0;
-let enemyHits = 0;
-
-let playerMoves = 0;
-let enemyMoves = 0;
-
-let playerTurn = true;
-let gameOver = false;
-let challengeActive = false;
-let turnBusy = false;
-let hasMoved = false;
-
-let correctAnswer = 0;
-let timerValue = 0;
-let timerInterval = null;
-
-let projectile = null;
-let explosions = [];
-let scorchMarks = [];
+let enemy = {
+    x: 960,
+    health: 100,
+    hits: 0,
+    moved: false,
+    moving: false,
+    moveTarget: 960,
+    color: "#ed4242"
+};
 
 let terrain = [];
-let animationFrame = null;
+let projectiles = [];
+let explosions = [];
 
-const player = {
-    x: 145,
-    y: 0,
-    color: "#2389df",
-    side: "left",
-    angle: 45,
-    power: 60
-};
+let round = 1;
+let aiLevel = 1;
+let correctAnswer = 0;
 
-const enemy = {
-    x: 955,
-    y: 0,
-    color: "#d94444",
-    side: "right",
-    angle: 45,
-    power: 50
-};
+let turnActive = false;
+let playerCanFire = false;
+let playerTurnFinished = false;
+let gameOver = false;
 
-const gravity = 0.16;
+let timeLeft = 15;
+let timerInterval = null;
 
-// Terrain generation
+let currentWeapon = "normal";
+let angle = 45;
+let power = 60;
+
+let questionActive = false;
+
+const $ = id => document.getElementById(id);
+
+// --------------------------------------------------
+// TERRAIN
+// --------------------------------------------------
+
 function generateTerrain() {
+
     terrain = [];
 
     for (let x = 0; x <= W; x++) {
+
         let y =
-            355
-            + Math.sin(x * 0.009) * 32
-            + Math.sin(x * 0.021) * 19
-            + Math.sin(x * 0.004) * 20;
+            315
+            + Math.sin(x * 0.008) * 28
+            + Math.sin(x * 0.019) * 12
+            + Math.sin(x * 0.003) * 23;
 
         terrain.push(y);
     }
-
-    terrain[0] = 355;
-    terrain[W] = 355;
-
-    updateTankHeights();
 }
 
 function groundAt(x) {
-    let index = Math.max(0, Math.min(W - 1, Math.floor(x)));
+
+    x = Math.max(0, Math.min(W, x));
+
+    let index = Math.floor(x);
+    let next = Math.min(W, index + 1);
     let fraction = x - index;
 
     return terrain[index] * (1 - fraction)
-        + terrain[index + 1] * fraction;
+         + terrain[next] * fraction;
 }
 
-function updateTankHeights() {
-    player.y = groundAt(player.x);
-    enemy.y = groundAt(enemy.x);
-}
+function damageTerrain(x, radius, depth) {
 
-// Terrain damage
-function damageTerrain(x, radius) {
-    for (let i = Math.max(0, Math.floor(x - radius));
-         i <= Math.min(W, Math.ceil(x + radius));
-         i++) {
+    for (let i = 0; i < terrain.length; i++) {
 
         let distance = Math.abs(i - x);
 
         if (distance < radius) {
-            let depth = Math.sqrt(
-                radius * radius - distance * distance
-            ) * 0.85;
 
-            terrain[i] = Math.min(
-                H - 25,
-                terrain[i] + depth
-            );
+            let strength = 1 - distance / radius;
+
+            terrain[i] += depth * strength;
         }
     }
 
-    scorchMarks.push({
-        x,
-        y: groundAt(x),
-        radius: radius * 1.1
-    });
-
-    updateTankHeights();
+    // Keep terrain inside the canvas
+    terrain = terrain.map(y => Math.min(410, y));
 }
 
-// Drawing the terrain
-function drawTerrain() {
+// --------------------------------------------------
+// TANK DRAWING
+// --------------------------------------------------
+
+function drawTank(tank, isPlayer) {
+
+    let y = groundAt(tank.x);
+
+    let color = tank.color;
+
+    ctx.save();
+    ctx.translate(tank.x, y);
+
+    // Tank shadow
+    ctx.fillStyle = "rgba(0,0,0,.2)";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 39, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tracks
+    ctx.fillStyle = "#252b31";
+    roundRect(-35, -20, 70, 20, 7);
+    ctx.fill();
+
+    // Track wheels
+    for (let i = -25; i <= 25; i += 12) {
+        ctx.beginPath();
+        ctx.arc(i, -10, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#89949f";
+        ctx.fill();
+        ctx.strokeStyle = "#111820";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+    }
+
+    // Tank body
+    ctx.fillStyle = color;
+    roundRect(-30, -34, 60, 20, 5);
+    ctx.fill();
+
+    // Body highlight
+    ctx.fillStyle = "rgba(255,255,255,.18)";
+    roundRect(-24, -31, 48, 5, 3);
+    ctx.fill();
+
+    // Turret
+    ctx.fillStyle = isPlayer ? "#0874bb" : "#bd3030";
+    ctx.beginPath();
+    ctx.arc(0, -35, 15, Math.PI, 0);
+    ctx.fill();
+
+    // Turret details
+    ctx.fillStyle = "rgba(255,255,255,.25)";
+    ctx.beginPath();
+    ctx.arc(-4, -39, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Barrel - full 360-degree aiming
+    let firingAngle = isPlayer ? angle : enemyAngle;
+
+    let rad = firingAngle * Math.PI / 180;
+
+    ctx.save();
+    ctx.translate(0, -35);
+    ctx.rotate(-rad);
+
+    ctx.fillStyle = "#252b31";
+    roundRect(0, -5, 42, 10, 3);
+    ctx.fill();
+
+    ctx.fillStyle = "#6b7784";
+    ctx.fillRect(31, -4, 9, 8);
+
+    ctx.restore();
+
+    // Hatch
+    ctx.fillStyle = "#252b31";
+    ctx.beginPath();
+    ctx.arc(0, -47, 6, Math.PI, 0);
+    ctx.fill();
+
+    ctx.restore();
+}
+
+function roundRect(x, y, w, h, r) {
+
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+}
+
+// --------------------------------------------------
+// ENVIRONMENT
+// --------------------------------------------------
+
+function drawEnvironment() {
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Sky
+    let sky = ctx.createLinearGradient(0, 0, 0, H);
+
+    sky.addColorStop(0, "#4da8df");
+    sky.addColorStop(1, "#d5efff");
+
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Sun
+    ctx.fillStyle = "#ffe47a";
+    ctx.beginPath();
+    ctx.arc(850, 65, 34, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Clouds
+    drawCloud(180, 75);
+    drawCloud(480, 105);
+    drawCloud(730, 130);
+
+    // Distant hills
+    ctx.fillStyle = "#88b978";
+    ctx.beginPath();
+    ctx.moveTo(0, 300);
+
+    for (let x = 0; x <= W; x += 5) {
+        ctx.lineTo(x, 270 + Math.sin(x * .008) * 22);
+    }
+
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.fill();
+
+    // Main terrain
     ctx.beginPath();
     ctx.moveTo(0, H);
 
-    for (let x = 0; x <= W; x += 3) {
-        ctx.lineTo(x, terrain[Math.min(W, x)]);
+    for (let x = 0; x <= W; x++) {
+        ctx.lineTo(x, terrain[x]);
     }
 
     ctx.lineTo(W, H);
     ctx.closePath();
 
     let dirt = ctx.createLinearGradient(0, 300, 0, H);
-    dirt.addColorStop(0, "#568e39");
-    dirt.addColorStop(0.35, "#79532e");
-    dirt.addColorStop(1, "#36291f");
+    dirt.addColorStop(0, "#70a843");
+    dirt.addColorStop(.25, "#477b35");
+    dirt.addColorStop(1, "#57432e");
 
     ctx.fillStyle = dirt;
     ctx.fill();
 
-    // Grass line
+    // Grass edge
     ctx.beginPath();
 
     for (let x = 0; x <= W; x += 3) {
-        ctx.lineTo(x, terrain[Math.min(W, x)]);
+        if (x === 0) ctx.moveTo(x, terrain[x]);
+        else ctx.lineTo(x, terrain[x]);
     }
 
-    ctx.strokeStyle = "#a2d45a";
-    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#a0d66d";
+    ctx.lineWidth = 4;
     ctx.stroke();
 
-    // Scorch marks
-    scorchMarks.forEach(mark => {
-        ctx.fillStyle = "rgba(35, 25, 20, 0.5)";
+    // Small grass details
+    ctx.strokeStyle = "rgba(220,255,150,.5)";
+    ctx.lineWidth = 1;
+
+    for (let x = 20; x < W; x += 27) {
+
+        let y = groundAt(x);
+
         ctx.beginPath();
-        ctx.ellipse(
-            mark.x,
-            mark.y - 2,
-            mark.radius,
-            5,
-            0,
-            0,
-            Math.PI * 2
-        );
-        ctx.fill();
-    });
-}
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + 3, y - 5);
+        ctx.stroke();
+    }
 
-// Background
-function drawBackground() {
-    let sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, "#5bb8ed");
-    sky.addColorStop(0.65, "#c6edff");
-    sky.addColorStop(1, "#f3d9a0");
+    drawTank(player, true);
+    drawTank(enemy, false);
 
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
-
-    // Sun
-    ctx.fillStyle = "#ffe38a";
-    ctx.beginPath();
-    ctx.arc(870, 85, 42, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Clouds
-    drawCloud(190, 85);
-    drawCloud(520, 120);
-
-    // Distant mountains
-    ctx.fillStyle = "#7095a6";
-    ctx.beginPath();
-    ctx.moveTo(0, 320);
-    ctx.lineTo(180, 155);
-    ctx.lineTo(320, 320);
-    ctx.lineTo(510, 185);
-    ctx.lineTo(720, 320);
-    ctx.lineTo(900, 175);
-    ctx.lineTo(1100, 320);
-    ctx.lineTo(1100, 500);
-    ctx.lineTo(0, 500);
-    ctx.fill();
+    drawProjectiles();
+    drawExplosions();
 }
 
 function drawCloud(x, y) {
-    ctx.fillStyle = "rgba(255,255,255,.8)";
+
+    ctx.fillStyle = "rgba(255,255,255,.85)";
     ctx.beginPath();
-    ctx.arc(x, y, 24, 0, Math.PI * 2);
-    ctx.arc(x + 27, y - 10, 28, 0, Math.PI * 2);
-    ctx.arc(x + 55, y, 22, 0, Math.PI * 2);
+    ctx.arc(x, y, 17, 0, Math.PI * 2);
+    ctx.arc(x + 20, y - 9, 22, 0, Math.PI * 2);
+    ctx.arc(x + 43, y, 17, 0, Math.PI * 2);
     ctx.fill();
 }
 
-// Improved tank drawing
-function drawTank(tank, isPlayer) {
-    let x = tank.x;
-    let y = groundAt(x);
-    let direction = isPlayer ? 1 : -1;
+// --------------------------------------------------
+// MATH QUESTIONS
+// --------------------------------------------------
 
-    ctx.save();
-    ctx.translate(x, y);
+function makeQuestion() {
 
-    // Tank shadow
-    ctx.fillStyle = "rgba(0,0,0,.25)";
-    ctx.beginPath();
-    ctx.ellipse(0, -2, 43, 8, 0, 0, Math.PI * 2);
-    ctx.fill();
+    let a, b, operation;
 
-    // Tracks
-    ctx.fillStyle = "#202b31";
-    ctx.beginPath();
-    ctx.roundRect(-38, -23, 76, 23, 9);
-    ctx.fill();
+    let operations = ["+", "-"];
 
-    // Track wheels
-    for (let i = -25; i <= 25; i += 16) {
-        ctx.beginPath();
-        ctx.arc(i, -11, 7, 0, Math.PI * 2);
-        ctx.fillStyle = "#89949a";
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(i, -11, 3, 0, Math.PI * 2);
-        ctx.fillStyle = "#333";
-        ctx.fill();
+    if (currentWeapon === "normal") {
+        operations.push("*");
     }
 
-    // Main body
-    ctx.fillStyle = tank.color;
-    ctx.beginPath();
-    ctx.roundRect(-31, -39, 62, 21, 5);
-    ctx.fill();
+    if (currentWeapon === "heavy") {
+        operations.push("*", "*");
+    }
 
-    // Body highlight
-    ctx.fillStyle = "rgba(255,255,255,.2)";
-    ctx.fillRect(-24, -36, 48, 4);
+    if (currentWeapon === "scatter") {
+        operations.push("*", "/", "*");
+    }
 
-    // Turret
-    ctx.fillStyle = isPlayer ? "#1767ad" : "#a52c2c";
-    ctx.beginPath();
-    ctx.roundRect(-15, -52, 30, 17, 7);
-    ctx.fill();
+    operation = operations[
+        Math.floor(Math.random() * operations.length)
+    ];
 
-    // Gun barrel
-    ctx.save();
-    ctx.translate(0, -46);
+    let multiplier = Math.min(round, 5);
 
-    let radians = tank.angle * Math.PI / 180;
-    ctx.rotate(direction * radians);
+    a = Math.floor(Math.random() * (8 + multiplier * 2)) + 2;
+    b = Math.floor(Math.random() * (8 + multiplier * 2)) + 2;
 
-    ctx.fillStyle = "#29343b";
-    ctx.fillRect(0, -5, 45, 10);
+    if (operation === "+") {
+        correctAnswer = a + b;
+    }
 
-    ctx.fillStyle = "#9ca9af";
-    ctx.fillRect(38, -6, 9, 12);
+    if (operation === "-") {
 
-    ctx.restore();
+        if (a < b) [a, b] = [b, a];
 
-    // Tank markings
-    ctx.fillStyle = "#fff";
-    ctx.font = "bold 10px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText(isPlayer ? "1" : "2", 0, -56);
+        correctAnswer = a - b;
+    }
 
-    ctx.restore();
-}
+    if (operation === "*") {
 
-// Move tanks smoothly
-function moveTank(tank, distance, callback) {
-    let start = tank.x;
-    let destination = Math.max(65, Math.min(W - 65, start + distance));
-    let progress = 0;
-    let duration = 45;
-
-    function animateMove() {
-        progress++;
-
-        let t = Math.min(1, progress / duration);
-        let eased = t * t * (3 - 2 * t);
-
-        tank.x = start + (destination - start) * eased;
-        tank.y = groundAt(tank.x);
-
-        if (progress < duration) {
-            requestAnimationFrame(animateMove);
-        } else {
-            tank.x = destination;
-            tank.y = groundAt(tank.x);
-            callback?.();
+        if (currentWeapon === "normal") {
+            a = Math.min(a, 10);
+            b = Math.min(b, 10);
         }
+
+        correctAnswer = a * b;
     }
 
-    animateMove();
-}
+    if (operation === "/") {
 
-// Player movement
-function movePlayer(direction) {
-    if (
-        gameOver ||
-        !playerTurn ||
-        turnBusy ||
-        challengeActive ||
-        hasMoved
-    ) return;
+        correctAnswer = a;
 
-    hasMoved = true;
-    playerMoves++;
-
-    $("moveLeft").disabled = true;
-    $("moveRight").disabled = true;
-
-    $("gameStatus").textContent = "Tank moving...";
-
-    moveTank(player, direction * 75, () => {
-        $("gameStatus").textContent =
-            "Position changed. Adjust your firing angle!";
-        updateStats();
-    });
-}
-
-// Math questions
-function makeQuestion(weapon) {
-    let a, b, op;
-
-    if (weapon === "normal") {
-        a = randomInt(2, 12 + round);
-        b = randomInt(2, 10 + round);
-        op = Math.random() < 0.5 ? "+" : "-";
-
-    } else if (weapon === "big") {
-        a = randomInt(3, 12 + round);
-        b = randomInt(3, 12 + round);
-        op = Math.random() < 0.5 ? "*" : "+";
-
-    } else {
-        a = randomInt(3, 12 + round);
-        b = randomInt(2, 10 + round);
-        op = "*";
+        b = Math.floor(Math.random() * 9) + 2;
+        a = correctAnswer * b;
     }
 
-    if (op === "-" && a < b) {
-        [a, b] = [b, a];
+    if (currentWeapon === "heavy") {
+        correctAnswer += round;
     }
 
-    if (op === "+") correctAnswer = a + b;
-    if (op === "-") correctAnswer = a - b;
-    if (op === "*") correctAnswer = a * b;
+    if (currentWeapon === "scatter") {
+        correctAnswer += round * 2;
+    }
 
-    $("equation").textContent = `${a} ${op} ${b} = ?`;
+    $("question").textContent =
+        `${a} ${operation} ${b}` +
+        (currentWeapon === "heavy" ? ` + ${round}` : "") +
+        (currentWeapon === "scatter" ? ` + ${round * 2}` : "") +
+        " = ?";
 }
 
-function randomInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-}
+// --------------------------------------------------
+// PLAYER TURN
+// --------------------------------------------------
 
-// Start challenge
-function startChallenge() {
-    if (gameOver || !playerTurn || turnBusy || challengeActive) return;
+function startTurn() {
 
-    challengeActive = true;
+    if (gameOver || turnActive || !playerTurnFinished && questionActive) {
+        return;
+    }
+
+    turnActive = true;
+    playerTurnFinished = false;
+    questionActive = true;
+
+    currentWeapon = $("weapon").value;
+
+    makeQuestion();
 
     $("goButton").disabled = true;
-    $("weapon").disabled = true;
-    $("angle").disabled = true;
-    $("power").disabled = true;
-    $("moveLeft").disabled = true;
-    $("moveRight").disabled = true;
-
-    makeQuestion($("weapon").value);
-
-    timerValue = $("weapon").value === "normal" ? 15 :
-                 $("weapon").value === "big" ? 12 : 9;
-
-    $("timer").textContent = timerValue + "s";
-    $("answer").disabled = false;
     $("submitButton").disabled = false;
+    $("answer").disabled = false;
 
-    $("mathStatus").textContent =
-        "Solve before the timer reaches zero!";
-
+    $("answer").value = "";
     $("answer").focus();
 
-    timerInterval = setInterval(() => {
-        timerValue--;
-        $("timer").textContent = timerValue + "s";
+    timeLeft = 15;
 
-        if (timerValue <= 5) {
-            $("timer").style.color = "#ff5757";
+    $("timer").textContent = timeLeft;
+    $("timer").classList.remove("urgent");
+
+    $("turnText").textContent = "SOLVE BEFORE TIME RUNS OUT!";
+    $("mathMessage").textContent = "You have 15 seconds!";
+
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(() => {
+
+        timeLeft--;
+
+        $("timer").textContent = timeLeft;
+
+        if (timeLeft <= 5) {
+            $("timer").classList.add("urgent");
         }
 
-        if (timerValue <= 0) {
+        if (timeLeft <= 0) {
             clearInterval(timerInterval);
-            failChallenge("TIME'S UP! Your turn is lost.");
+            timeExpired();
         }
 
     }, 1000);
 }
 
-// Submit answer
 function submitAnswer() {
-    if (!challengeActive || gameOver) return;
 
-    let answer = $("answer").value;
+    if (!turnActive || gameOver) return;
 
-    if (answer.trim() === "") {
-        $("mathStatus").textContent = "Enter an answer first!";
+    if ($("answer").value === "") {
+        $("mathMessage").textContent = "Enter an answer!";
         return;
     }
 
-    if (Number(answer) === correctAnswer) {
-        clearInterval(timerInterval);
+    let answer = Number($("answer").value);
 
-        challengeActive = false;
+    if (answer !== correctAnswer) {
 
-        $("mathStatus").textContent = "CORRECT! FIRING!";
-        $("timer").textContent = "✓";
+        $("mathMessage").textContent =
+            "Incorrect! Your turn is lost!";
 
-        $("answer").disabled = true;
-        $("submitButton").disabled = true;
-
-        setTimeout(() => firePlayerWeapon(), 350);
-
-    } else {
-        failChallenge("Incorrect answer! Turn lost.");
+        finishPlayerTurn(false);
+        return;
     }
-}
 
-// Failed math question
-function failChallenge(message) {
     clearInterval(timerInterval);
 
-    challengeActive = false;
-    turnBusy = true;
+    turnActive = false;
+    questionActive = false;
 
-    $("mathStatus").textContent = message;
-    $("answer").disabled = true;
+    $("mathMessage").textContent =
+        "CORRECT! Firing your weapon!";
+
     $("submitButton").disabled = true;
+    $("answer").disabled = true;
+
+    playerCanFire = false;
+
+    setTimeout(() => {
+        fireWeapon(player, true);
+    }, 500);
+}
+
+function timeExpired() {
+
+    if (!turnActive) return;
+
+    $("mathMessage").textContent =
+        "TIME'S UP! You lost your turn!";
+
+    finishPlayerTurn(false);
+}
+
+function finishPlayerTurn(fired) {
+
+    clearInterval(timerInterval);
+
+    turnActive = false;
+    questionActive = false;
+
+    $("submitButton").disabled = true;
+    $("answer").disabled = true;
     $("goButton").disabled = true;
 
-    $("timer").textContent = "X";
-
-    setTimeout(() => endPlayerTurn(), 1200);
-}
-
-// Projectile creation
-function createProjectile(owner, angle, power, weapon) {
-    let tank = owner === "player" ? player : enemy;
-    let direction = owner === "player" ? 1 : -1;
-    let radians = angle * Math.PI / 180;
-
-    projectile = {
-        x: tank.x,
-        y: groundAt(tank.x) - 50,
-        vx: Math.cos(radians) * power * 0.20 * direction,
-        vy: -Math.sin(radians) * power * 0.20,
-        owner,
-        weapon,
-        subBombs: false
-    };
-}
-
-// Player fires
-function firePlayerWeapon() {
-    if (gameOver) return;
-
-    turnBusy = true;
-
-    player.angle = Number($("angle").value);
-    player.power = Number($("power").value);
-
-    createProjectile(
-        "player",
-        player.angle,
-        player.power,
-        $("weapon").value
-    );
-
-    $("gameStatus").textContent = "Your tank has fired!";
-}
-
-// Enemy fires with improving values
-function enemyAttack() {
-    if (gameOver) return;
-
-    let accuracy = Math.min(0.95, 0.45 + round * 0.06);
-
-    // Enemy aims more accurately as rounds increase
-    let idealDistance = player.x - enemy.x;
-    let angle = 30 + Math.min(30, round * 2);
-
-    let power = Math.min(100, 55 + round * 4);
-
-    let estimatedAngle = Math.atan2(
-        Math.abs(idealDistance) * Math.tan(angle * Math.PI / 180),
-        Math.abs(idealDistance)
-    ) * 180 / Math.PI;
-
-    // Add a little aiming error
-    angle += (Math.random() - 0.5) * (1 - accuracy) * 35;
-
-    enemy.angle = Math.max(15, Math.min(80, angle));
-    enemy.power = power;
-
-    // Enemy upgrades weapon over time
-    let weapon = "normal";
-
-    if (round >= 3 && Math.random() < 0.25) {
-        weapon = "big";
+    if (!fired) {
+        setTimeout(() => {
+            startEnemyTurn();
+        }, 1000);
     }
+}
 
-    if (round >= 5 && Math.random() < 0.2) {
-        weapon = "scatter";
-    }
+// --------------------------------------------------
+// MOVEMENT
+// --------------------------------------------------
 
-    $("enemyStats").innerHTML =
-        `ENEMY TARGET DATA<br>
-         Angle: ${Math.round(enemy.angle)}°<br>
-         Power: ${Math.round(enemy.power)}<br>
-         Weapon: ${weapon.toUpperCase()}<br>
-         Accuracy: ${Math.round(accuracy * 100)}%`;
+function moveTank(tank, direction, isPlayer) {
 
-    // Enemy also moves once per round
-    if (round >= 2) {
-        let direction = player.x < enemy.x ? -1 : 1;
+    if (
+        gameOver ||
+        tank.moved ||
+        tank.moving ||
+        (isPlayer && !playerTurnFinished && questionActive)
+    ) return;
 
-        enemyMoves++;
+    let newX = tank.x + direction * 75;
 
-        moveTank(enemy, direction * 45, () => {
-            createProjectile(
-                "enemy",
-                enemy.angle,
-                enemy.power,
-                weapon
-            );
-        });
+    newX = Math.max(55, Math.min(W - 55, newX));
 
+    // Do not allow tanks to overlap
+    if (isPlayer) {
+        newX = Math.min(newX, enemy.x - 100);
     } else {
-        createProjectile(
-            "enemy",
-            enemy.angle,
-            enemy.power,
-            weapon
-        );
+        newX = Math.max(newX, player.x + 100);
     }
 
-    $("gameStatus").textContent =
-        "Enemy attack! Watch out!";
+    if (Math.abs(newX - tank.x) < 5) return;
+
+    tank.moveTarget = newX;
+    tank.moving = true;
+    tank.moved = true;
+
+    if (isPlayer) {
+        $("movementStatus").textContent =
+            "Movement used this round.";
+    }
 }
 
-// Explosion creation
-function makeExplosion(x, y, radius, damage, owner) {
-    explosions.push({
-        x, y, radius: 2, maxRadius: radius,
-        timer: 24, owner
+$("moveLeft").onclick = () => moveTank(player, -1, true);
+$("moveRight").onclick = () => moveTank(player, 1, true);
+
+function updateMovement() {
+
+    [player, enemy].forEach(tank => {
+
+        if (!tank.moving) return;
+
+        let difference = tank.moveTarget - tank.x;
+
+        if (Math.abs(difference) < 1) {
+            tank.x = tank.moveTarget;
+            tank.moving = false;
+        } else {
+            tank.x += difference * 0.08;
+        }
     });
+}
+
+// --------------------------------------------------
+// WEAPONS AND PROJECTILES
+// --------------------------------------------------
+
+function fireWeapon(tank, isPlayer) {
+
+    if (gameOver) return;
+
+    let selectedWeapon = isPlayer ? $("weapon").value : enemyWeapon;
+
+    let firingAngle = isPlayer ? Number($("angle").value) : enemyAngle;
+    let firingPower = isPlayer ? Number($("power").value) : enemyPower;
+
+    let radians = firingAngle * Math.PI / 180;
+
+    let direction = isPlayer ? 1 : -1;
+
+    let barrelX = Math.cos(radians) * direction;
+    let barrelY = -Math.sin(radians);
+
+    let startX = tank.x + barrelX * 35;
+    let startY = groundAt(tank.x) - 38 + barrelY * 35;
+
+    projectiles.push({
+        x: startX,
+        y: startY,
+        vx: barrelX * firingPower * .18,
+        vy: barrelY * firingPower * .18,
+        owner: isPlayer ? "player" : "enemy",
+        weapon: selectedWeapon,
+        subBomb: false
+    });
+
+    $("status").textContent =
+        isPlayer ? "Player projectile launched!" : "Enemy projectile launched!";
+}
+
+let enemyAngle = 135;
+let enemyPower = 60;
+let enemyWeapon = "normal";
+
+function drawProjectiles() {
+
+    projectiles.forEach(p => {
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.subBomb ? 4 : 7, 0, Math.PI * 2);
+
+        ctx.fillStyle = p.subBomb ? "#ffdd66" : "#252525";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(p.x - 3, p.y - 3, 2, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+    });
+}
+
+function updateProjectiles() {
+
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+
+        let p = projectiles[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vy += .14;
+
+        let target = p.owner === "player" ? enemy : player;
+
+        let targetDistance = Math.hypot(
+            p.x - target.x,
+            p.y - (groundAt(target.x) - 22)
+        );
+
+        let hitTank = targetDistance < 35;
+
+        let hitGround = p.y >= groundAt(
+            Math.max(0, Math.min(W, p.x))
+        );
+
+        if (hitTank || hitGround) {
+
+            projectiles.splice(i, 1);
+
+            if (p.weapon === "scatter" && !p.subBomb) {
+
+                explode(p.x, p.y, p.owner, "scatter");
+
+                for (let n = 0; n < 5; n++) {
+
+                    let randomAngle =
+                        Math.random() * Math.PI * 2;
+
+                    let speed = 2 + Math.random() * 4;
+
+                    projectiles.push({
+                        x: p.x,
+                        y: p.y,
+                        vx: Math.cos(randomAngle) * speed,
+                        vy: -Math.abs(Math.sin(randomAngle) * speed) - 2,
+                        owner: p.owner,
+                        weapon: "normal",
+                        subBomb: true
+                    });
+                }
+
+            } else {
+
+                explode(
+                    p.x,
+                    p.y,
+                    p.owner,
+                    p.weapon,
+                    hitTank
+                );
+            }
+
+            continue;
+        }
+
+        if (p.x < 0 || p.x > W || p.y > H) {
+            projectiles.splice(i, 1);
+        }
+    }
+}
+
+// --------------------------------------------------
+// EXPLOSIONS AND DAMAGE
+// --------------------------------------------------
+
+function explode(x, y, owner, weapon, directHit = false) {
+
+    let radius = 35;
+    let crater = 25;
+    let damage = 20;
+
+    if (weapon === "heavy") {
+        radius = 75;
+        crater = 65;
+        damage = 40;
+    }
+
+    if (weapon === "scatter") {
+        radius = 32;
+        crater = 20;
+        damage = 12;
+    }
+
+    if (weapon === "normal") {
+        radius = 38;
+        crater = 25;
+        damage = 22;
+    }
+
+    if (directHit) damage += 8;
+
+    explosions.push({
+        x,
+        y,
+        radius: 5,
+        maxRadius: radius,
+        life: 24
+    });
+
+    damageTerrain(x, radius, crater);
 
     let target = owner === "player" ? enemy : player;
 
-    let distance = Math.hypot(target.x - x, target.y - y);
+    let distance = Math.hypot(
+        target.x - x,
+        groundAt(target.x) - y
+    );
 
-    if (distance < radius + 40) {
-        let amount = Math.round(
-            damage * Math.max(0.2, 1 - distance / (radius + 40))
+    if (distance < radius + 30) {
+
+        let actualDamage = Math.max(
+            5,
+            Math.round(damage * (1 - distance / (radius + 60)))
         );
 
-        if (owner === "player") {
-            enemyHealth = Math.max(0, enemyHealth - amount);
-            playerHits++;
-        } else {
-            playerHealth = Math.max(0, playerHealth - amount);
-            enemyHits++;
-        }
+        target.health = Math.max(
+            0,
+            target.health - actualDamage
+        );
 
-        updateHealth();
+        target.hits++;
+
+        $("status").textContent =
+            `${owner.toUpperCase()} dealt ${actualDamage} damage!`;
     }
 
-    damageTerrain(x, radius * 0.8);
+    updateHealth();
+
+    checkWinner();
 }
 
-// Scatter bomb
-function scatterAttack(x, y, owner) {
-    let count = 5;
+function drawExplosions() {
 
-    for (let i = 0; i < count; i++) {
-        let offset = (Math.random() - 0.5) * 150;
+    explosions.forEach(e => {
 
-        let bx = Math.max(20, Math.min(W - 20, x + offset));
-        let by = Math.max(30, y - randomInt(25, 100));
+        let gradient = ctx.createRadialGradient(
+            e.x, e.y, 2,
+            e.x, e.y, e.radius
+        );
 
-        setTimeout(() => {
-            makeExplosion(
-                bx,
-                Math.max(by, groundAt(bx)),
-                35,
-                15,
-                owner
-            );
-        }, i * 180);
-    }
+        gradient.addColorStop(0, "#fff5a0");
+        gradient.addColorStop(.4, "#ff8c32");
+        gradient.addColorStop(1, "rgba(255,40,0,0)");
+
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+    });
 }
 
-// Projectile physics
-function updateProjectile() {
-    if (!projectile) return;
+function updateExplosions() {
 
-    projectile.x += projectile.vx;
-    projectile.y += projectile.vy;
-    projectile.vy += gravity;
+    for (let i = explosions.length - 1; i >= 0; i--) {
 
-    let x = projectile.x;
-    let y = projectile.y;
+        let e = explosions[i];
 
-    // Check collision with ground
-    if (x >= 0 && x <= W && y >= groundAt(x)) {
-        let weapon = projectile.weapon;
-        let owner = projectile.owner;
+        e.radius += (e.maxRadius - e.radius) * .22;
+        e.life--;
 
-        projectile = null;
-
-        if (weapon === "big") {
-            makeExplosion(x, groundAt(x), 100, 55, owner);
-
-        } else if (weapon === "scatter") {
-            makeExplosion(x, groundAt(x), 35, 12, owner);
-            scatterAttack(x, groundAt(x) - 20, owner);
-
-        } else {
-            makeExplosion(x, groundAt(x), 45, 28, owner);
+        if (e.life <= 0) {
+            explosions.splice(i, 1);
         }
-
-        setTimeout(() => finishShot(owner), 1500);
-        return;
-    }
-
-    // Tank collision
-    let target = projectile.owner === "player" ? enemy : player;
-
-    if (
-        Math.abs(x - target.x) < 38 &&
-        Math.abs(y - (target.y - 25)) < 30
-    ) {
-        let weapon = projectile.weapon;
-        let owner = projectile.owner;
-
-        projectile = null;
-
-        if (weapon === "big") {
-            makeExplosion(x, y, 100, 65, owner);
-        } else if (weapon === "scatter") {
-            makeExplosion(x, y, 40, 15, owner);
-            scatterAttack(x, y - 20, owner);
-        } else {
-            makeExplosion(x, y, 48, 32, owner);
-        }
-
-        setTimeout(() => finishShot(owner), 1500);
-        return;
-    }
-
-    // Off-screen
-    if (x < 0 || x > W || y > H || y < -30) {
-        projectile = null;
-        setTimeout(() => finishShot(projectile?.owner), 500);
     }
 }
 
-// Finish projectile turn
-function finishShot(owner) {
+// --------------------------------------------------
+// ENEMY AI
+// --------------------------------------------------
+
+function startEnemyTurn() {
+
     if (gameOver) return;
-
-    if (owner === "player") {
-        endPlayerTurn();
-    } else {
-        if (checkWinner()) return;
-
-        startNextRound();
-    }
-}
-
-function endPlayerTurn() {
-    if (gameOver) return;
-
-    if (checkWinner()) return;
-
-    turnBusy = true;
-    playerTurn = false;
 
     $("turnText").textContent = "ENEMY TURN";
-    $("gameStatus").textContent = "Enemy is preparing...";
+    $("timer").textContent = "--";
 
-    setTimeout(enemyAttack, 800);
+    // Enemy moves once each round
+    if (!enemy.moved) {
+
+        let direction = player.x < enemy.x ? -1 : 1;
+
+        enemy.moveTarget = Math.max(
+            player.x + 100,
+            Math.min(W - 55, enemy.x + direction * 35)
+        );
+
+        enemy.moving = Math.abs(enemy.moveTarget - enemy.x) > 5;
+        enemy.moved = true;
+    }
+
+    enemyWeapon = aiLevel >= 3 ? "heavy" : "normal";
+
+    // Enemy gradually improves its aim
+    let targetX = player.x - enemy.x;
+    let targetY = groundAt(player.x) - groundAt(enemy.x);
+
+    let targetAngle = Math.atan2(
+        -targetY,
+        Math.abs(targetX)
+    ) * 180 / Math.PI;
+
+    // Correct for firing toward the left
+    enemyAngle = Math.max(
+        0,
+        Math.min(180, 180 - targetAngle)
+    );
+
+    let error = Math.max(1, 20 - aiLevel * 3);
+
+    enemyAngle += (Math.random() - .5) * error * 2;
+
+    enemyPower = Math.min(100, 48 + aiLevel * 7);
+
+    $("enemyReadout").innerHTML =
+        `<strong>ENEMY SETTINGS</strong><br>
+        Angle: ${Math.round(enemyAngle)}°<br>
+        Power: ${Math.round(enemyPower)}<br>
+        Weapon: ${enemyWeapon}`;
+
+    $("enemyStats").textContent =
+        `Hits: ${enemy.hits} | AI Level: ${aiLevel}`;
+
+    setTimeout(() => {
+
+        if (gameOver) return;
+
+        fireWeapon(enemy, false);
+
+    }, 1300);
 }
 
-// Begin next round
-function startNextRound() {
-    if (checkWinner()) return;
+// --------------------------------------------------
+// ROUND MANAGEMENT
+// --------------------------------------------------
+
+function nextRound() {
+
+    if (gameOver) return;
 
     round++;
-    playerTurn = true;
-    turnBusy = false;
-    hasMoved = false;
+    aiLevel = Math.min(10, aiLevel + 1);
+
+    player.moved = false;
+    enemy.moved = false;
 
     $("roundText").textContent = "ROUND " + round;
     $("turnText").textContent = "YOUR TURN";
-
-    $("gameStatus").textContent =
-        "New round! Move your tank or prepare your attack.";
+    $("timer").textContent = "15";
 
     $("goButton").disabled = false;
-    $("weapon").disabled = false;
-    $("angle").disabled = false;
-    $("power").disabled = false;
-
-    $("moveLeft").disabled = false;
-    $("moveRight").disabled = false;
-
-    $("answer").disabled = true;
     $("submitButton").disabled = true;
+    $("answer").disabled = true;
 
-    $("equation").textContent = "PRESS GO!";
-    $("timer").textContent = "--";
-    $("timer").style.color = "#ffe078";
+    $("movementStatus").textContent =
+        "Movement available again.";
 
-    $("mathStatus").textContent =
-        "Select a weapon and start your challenge.";
+    $("playerStats").textContent =
+        `Hits: ${player.hits} | Movement: Available`;
 
-    updateStats();
-}
+    $("enemyStats").textContent =
+        `Hits: ${enemy.hits} | AI Level: ${aiLevel}`;
 
-// Update interface
-function updateHealth() {
-    $("playerHealth").style.width = playerHealth + "%";
-    $("enemyHealth").style.width = enemyHealth + "%";
+    $("playerReadout").innerHTML =
+        `<strong>YOUR TANK</strong><br>
+        Angle: ${angle}°<br>
+        Power: ${power}`;
 
-    $("playerHealthText").textContent =
-        playerHealth + " / 100 HP";
+    $("status").textContent =
+        "New round! Adjust your position and weapon.";
 
-    $("enemyHealthText").textContent =
-        enemyHealth + " / 100 HP";
-}
-
-function updateStats() {
-    $("playerStats").innerHTML =
-        `Your hits: ${playerHits}<br>
-         Your moves: ${playerMoves}`;
-
-    $("roundStats").innerHTML =
-        `Enemy hits: ${enemyHits}<br>
-         Enemy moves: ${enemyMoves}`;
+    playerTurnFinished = true;
 }
 
 function checkWinner() {
-    if (playerHealth <= 0 || enemyHealth <= 0) {
+
+    if (player.health <= 0 || enemy.health <= 0) {
+
         gameOver = true;
 
         clearInterval(timerInterval);
@@ -1330,17 +1405,13 @@ function checkWinner() {
         $("submitButton").disabled = true;
         $("moveLeft").disabled = true;
         $("moveRight").disabled = true;
-        $("fireButton")?.setAttribute("disabled", "true");
 
         $("turnText").textContent = "BATTLE OVER";
 
-        $("gameStatus").textContent =
-            enemyHealth <= 0
-            ? "🏆 VICTORY! YOU DESTROYED THE ENEMY!"
-            : "💥 DEFEAT! YOUR TANK HAS BEEN DESTROYED!";
-
-        $("mathStatus").textContent =
-            "Press Restart Battle to play again.";
+        $("status").textContent =
+            enemy.health <= 0
+                ? "🏆 YOU WIN! Enemy tank destroyed!"
+                : "💥 YOU LOST! Your tank was destroyed!";
 
         return true;
     }
@@ -1348,154 +1419,238 @@ function checkWinner() {
     return false;
 }
 
-// Render explosion effects
-function drawExplosions() {
-    explosions.forEach(e => {
-        ctx.beginPath();
-        ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
+function updateHealth() {
 
-        ctx.fillStyle = `rgba(255, ${100 + e.timer * 4}, 20, .65)`;
-        ctx.fill();
+    $("playerHealth").style.width = player.health + "%";
+    $("enemyHealth").style.width = enemy.health + "%";
 
-        e.radius += (e.maxRadius - e.radius) * 0.15;
-        e.timer--;
-    });
-
-    explosions = explosions.filter(e => e.timer > 0);
+    $("playerHP").textContent = player.health + " HP";
+    $("enemyHP").textContent = enemy.health + " HP";
 }
 
-// Draw projectiles
-function drawProjectile() {
-    if (!projectile) return;
+// --------------------------------------------------
+// WEAPON SELECTION
+// --------------------------------------------------
 
-    ctx.beginPath();
-    ctx.arc(projectile.x, projectile.y, 7, 0, Math.PI * 2);
-    ctx.fillStyle = "#252525";
-    ctx.fill();
+$("weapon").addEventListener("change", () => {
 
-    ctx.beginPath();
-    ctx.moveTo(projectile.x - projectile.vx * 2, projectile.y - projectile.vy * 2);
-    ctx.lineTo(projectile.x, projectile.y);
-    ctx.strokeStyle = "rgba(255,255,255,.8)";
-    ctx.lineWidth = 3;
-    ctx.stroke();
+    let weapon = $("weapon").value;
+
+    const descriptions = {
+        normal: "Balanced damage and a standard math question.",
+        heavy: "Large explosion and crater. Harder math question.",
+        scatter: "Splits into five bombs after impact. Hardest questions."
+    };
+
+    $("weaponDescription").textContent =
+        descriptions[weapon];
+});
+
+// --------------------------------------------------
+// CONTROL DISPLAY
+// --------------------------------------------------
+
+$("angle").addEventListener("input", () => {
+
+    angle = Number($("angle").value);
+
+    $("angleValue").textContent = angle + "°";
+
+    updateReadouts();
+});
+
+$("power").addEventListener("input", () => {
+
+    power = Number($("power").value);
+
+    $("powerValue").textContent = power;
+
+    updateReadouts();
+});
+
+function updateReadouts() {
+
+    $("playerReadout").innerHTML =
+        `<strong>YOUR TANK</strong><br>
+        Angle: ${angle}°<br>
+        Power: ${power}`;
 }
 
-// Main rendering loop
-function render() {
-    drawBackground();
-    drawTerrain();
+// --------------------------------------------------
+// RESTART
+// --------------------------------------------------
 
-    drawTank(player, true);
-    drawTank(enemy, false);
-
-    drawProjectile();
-    drawExplosions();
-
-    if (projectile) {
-        updateProjectile();
-    }
-
-    animationFrame = requestAnimationFrame(render);
-}
-
-// Reset
 function restartGame() {
+
     clearInterval(timerInterval);
-    cancelAnimationFrame(animationFrame);
+
+    player.health = 100;
+    player.hits = 0;
+    player.x = 130;
+    player.moveTarget = 130;
+    player.moved = false;
+    player.moving = false;
+
+    enemy.health = 100;
+    enemy.hits = 0;
+    enemy.x = 960;
+    enemy.moveTarget = 960;
+    enemy.moved = false;
+    enemy.moving = false;
+
+    projectiles = [];
+    explosions = [];
 
     round = 1;
+    aiLevel = 1;
 
-    playerHealth = 100;
-    enemyHealth = 100;
-
-    playerHits = 0;
-    enemyHits = 0;
-
-    playerMoves = 0;
-    enemyMoves = 0;
-
-    player.x = 145;
-    enemy.x = 955;
-
-    player.angle = 45;
-    player.power = 60;
-
-    enemy.angle = 45;
-    enemy.power = 50;
-
-    playerTurn = true;
     gameOver = false;
-    challengeActive = false;
-    turnBusy = false;
-    hasMoved = false;
+    turnActive = false;
+    playerCanFire = false;
+    playerTurnFinished = true;
+    questionActive = false;
 
-    projectile = null;
-    explosions = [];
-    scorchMarks = [];
+    angle = 45;
+    power = 60;
 
-    $("angle").value = 45;
-    $("power").value = 60;
+    $("angle").value = angle;
+    $("power").value = power;
+
+    $("angleValue").textContent = angle + "°";
+    $("powerValue").textContent = power;
+
     $("weapon").value = "normal";
 
-    $("angleValue").textContent = "45°";
-    $("powerValue").textContent = "60";
+    $("question").textContent = "Ready?";
+    $("mathMessage").textContent = "Press GO to reveal your equation.";
 
-    $("goButton").disabled = false;
-    $("weapon").disabled = false;
-    $("angle").disabled = false;
-    $("power").disabled = false;
-
+    $("answer").value = "";
     $("answer").disabled = true;
+
     $("submitButton").disabled = true;
+    $("goButton").disabled = false;
 
     $("moveLeft").disabled = false;
     $("moveRight").disabled = false;
 
     $("roundText").textContent = "ROUND 1";
-    $("turnText").textContent = "YOUR TURN";
-    $("equation").textContent = "PRESS GO!";
-    $("timer").textContent = "--";
+    $("turnText").textContent = "Press GO to begin!";
+    $("timer").textContent = "15";
 
-    $("mathStatus").textContent = "Choose your weapon, then press GO!";
-    $("gameStatus").textContent = "Prepare for battle.";
+    $("enemyReadout").innerHTML =
+        "<strong>ENEMY SETTINGS</strong><br>Angle: --<br>Power: --<br>Weapon: --";
 
-    $("enemyStats").innerHTML =
-        "ENEMY TARGET DATA<br>Angle: 45°<br>Power: 50<br>Weapon: STANDARD<br>Accuracy: 45%";
+    $("movementStatus").textContent =
+        "You may move once per round.";
+
+    $("status").textContent = "Battle ready.";
 
     generateTerrain();
     updateHealth();
-    updateStats();
-
-    render();
+    updateReadouts();
 }
 
-// Event listeners
-$("goButton").addEventListener("click", startChallenge);
-$("submitButton").addEventListener("click", submitAnswer);
+// --------------------------------------------------
+// MAIN GAME LOOP
+// --------------------------------------------------
 
+let enemyShotPending = false;
+
+function gameLoop() {
+
+    updateMovement();
+
+    if (projectiles.length > 0) {
+
+        updateProjectiles();
+
+    } else if (enemyShotPending) {
+
+        enemyShotPending = false;
+
+        setTimeout(() => {
+
+            if (gameOver) return;
+
+            nextRound();
+
+        }, 900);
+    }
+
+    if (
+        !gameOver &&
+        !turnActive &&
+        $("turnText").textContent === "ENEMY TURN" &&
+        !enemyShotPending &&
+        projectiles.length === 0 &&
+        !enemy.moving &&
+        enemy.moved
+    ) {
+        // Enemy has finished moving; the shot is scheduled below.
+    }
+
+    updateExplosions();
+
+    drawEnvironment();
+
+    requestAnimationFrame(gameLoop);
+}
+
+// Enemy projectile turn completion
+const originalFireWeapon = fireWeapon;
+
+fireWeapon = function(tank, isPlayer) {
+
+    originalFireWeapon(tank, isPlayer);
+
+    if (!isPlayer) {
+
+        enemyShotPending = true;
+
+    } else {
+
+        // Player movement is locked after firing.
+        player.moved = true;
+
+        finishPlayerTurn(true);
+
+        $("goButton").disabled = true;
+
+        // Enemy turn starts after the player projectile resolves.
+        let waitForPlayerShot = setInterval(() => {
+
+            if (projectiles.length === 0 && explosions.length === 0) {
+
+                clearInterval(waitForPlayerShot);
+
+                if (!gameOver) {
+                    startEnemyTurn();
+                }
+            }
+
+        }, 200);
+    }
+};
+
+// Keyboard shortcut
 $("answer").addEventListener("keydown", event => {
-    if (event.key === "Enter") submitAnswer();
+
+    if (event.key === "Enter") {
+        submitAnswer();
+    }
 });
 
-$("moveLeft").addEventListener("click", () => movePlayer(-1));
-$("moveRight").addEventListener("click", () => movePlayer(1));
+// Initialize
+generateTerrain();
+updateHealth();
+updateReadouts();
 
-$("angle").addEventListener("input", () => {
-    $("angleValue").textContent = $("angle").value + "°";
-    player.angle = Number($("angle").value);
-});
+$("answer").disabled = true;
+$("submitButton").disabled = true;
 
-$("power").addEventListener("input", () => {
-    $("powerValue").textContent = $("power").value;
-    player.power = Number($("power").value);
-});
-
-$("restartButton").addEventListener("click", restartGame);
-
-// Start
-restartGame();
+gameLoop();
 
 </script>
+
 </body>
 </html>
